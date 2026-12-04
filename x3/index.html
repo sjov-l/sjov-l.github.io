@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Say hi to someone new with Heyluma, an app for anonymous, one-to-one conversations.">
+  <meta name="theme-color" content="#fff8f0">
+  <meta name="referrer" content="no-referrer">
+  <title>Heyluma · Say hi to someone new</title>
+  <link rel="icon" type="image/png" href="assets/heyluma-icon.png">
+  <style>
+    @font-face {
+      font-family: Fredoka;
+      src: url("assets/Fredoka-normal.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Nunito;
+      src: url("assets/Nunito-normal.woff2") format("woff2");
+      font-weight: 200 1000;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --cream: #fff8f0;
+      --paper: #fffdfa;
+      --coral-deep: #b63e42;
+      --cocoa: #482824;
+      --brown: #6b493d;
+      --muted: #816154;
+      --border: #e9d0bd;
+      --gutter: clamp(1rem, 5vw, 3rem);
+      --page-width: 70rem;
+      --display: Fredoka, Nunito, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      min-block-size: 100svh;
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font: 600 1rem/1.6 Nunito, system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    h1, p { margin: 0; }
+    h1 { color: var(--cocoa); }
+    img { display: block; }
+    [id] { scroll-margin-block: 1rem; }
+
+    a {
+      color: var(--coral-deep);
+      font-weight: 800;
+      text-underline-offset: 0.18em;
+    }
+
+    a:hover { color: var(--cocoa); }
+
+    :focus-visible {
+      outline: 3px solid var(--coral-deep);
+      outline-offset: 4px;
+    }
+
+    .shell {
+      width: min(var(--page-width), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: 0.75rem;
+      inset-inline-start: var(--gutter);
+      padding: 0.7rem 1rem;
+      background: var(--paper);
+      border-radius: 0.75rem;
+      translate: 0 -200%;
+    }
+
+    .skip-link:focus { translate: none; }
+
+    .site-header, .site-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem 1.25rem;
+    }
+
+    .site-header {
+      padding-block: 1rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .wordmark {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--cocoa);
+      font: 600 clamp(1.45rem, 3vw, 1.8rem)/1 var(--display);
+    }
+
+    .top-nav, .footer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.15rem 0.95rem;
+    }
+
+    .top-nav a, .footer-nav a {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      color: var(--brown);
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .top-nav a:hover, .footer-nav a:hover { text-decoration: underline; }
+
+    main {
+      flex: 1;
+      display: grid;
+      align-content: center;
+    }
+
+    .hero {
+      display: grid;
+      justify-items: center;
+      padding-block: clamp(1.75rem, 5vw, 3.5rem);
+      text-align: center;
+    }
+
+    .hero-mascot {
+      inline-size: clamp(5rem, 12vw, 8.5rem);
+      block-size: auto;
+      margin-block-end: clamp(0.65rem, 2vw, 1.15rem);
+    }
+
+    .hero h1 {
+      font: 600 clamp(2.65rem, 10.5vw, 5.6rem)/0.99 var(--display);
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--coral-deep);
+    }
+
+    .hero > p {
+      max-inline-size: 29rem;
+      margin-block: clamp(0.85rem, 2vw, 1.3rem) 1.45rem;
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+    }
+
+    .store-badge {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      max-inline-size: 100%;
+      border-radius: 0.35rem;
+    }
+
+    .store-badge img {
+      max-inline-size: 100%;
+      block-size: auto;
+    }
+
+    .store-badge:hover img { filter: brightness(1.2); }
+
+    .site-footer {
+      padding-block: 0.9rem 1.3rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .site-footer p { color: var(--muted); font-size: 0.95rem; }
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header shell">
+    <div class="wordmark">
+      <img src="assets/heyluma-icon.png" alt="" width="38" height="38">
+      <span>Heyluma</span>
+    </div>
+  </header>
+
+  <main class="shell" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-mascot" src="assets/lumi.webp" alt="" width="360" height="312">
+      <h1 id="hero-title">Say hi to <span>someone new.</span></h1>
+      <p>Heyluma pairs you with someone for an anonymous, one-to-one chat. There’s no public profile to set up.</p>
+      <a class="store-badge" href="https://play.google.com/store/apps/details?id=chat.im.x3">
+        <img src="assets/download_android.png" alt="Get it on Google Play" width="183" height="51">
+      </a>
+    </section>
+  </main>
+
+  <footer class="site-footer shell">
+    <p>For ages 18+</p>
+    <nav class="footer-nav" aria-label="Privacy links">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="privacy.html#data-deletion">Data deletion</a>
+    </nav>
+  </footer>
+</body>
+</html>

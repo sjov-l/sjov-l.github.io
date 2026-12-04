@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Heyluma handles device identity, chat, approximate location, and privacy requests.">
+  <meta name="theme-color" content="#fff8f0">
+  <meta name="referrer" content="no-referrer">
+  <title>Heyluma Privacy Policy</title>
+  <link rel="icon" type="image/png" href="assets/heyluma-icon.png">
+  <style>
+    @font-face {
+      font-family: Fredoka;
+      src: url("assets/Fredoka-normal.woff2") format("woff2");
+      font-weight: 300 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: Nunito;
+      src: url("assets/Nunito-normal.woff2") format("woff2");
+      font-weight: 200 1000;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --cream: #fff8f0;
+      --paper: #fffdfa;
+      --coral-deep: #b63e42;
+      --pulp: #ffe4d8;
+      --cocoa: #482824;
+      --brown: #6b493d;
+      --muted: #816154;
+      --border: #e9d0bd;
+      --gutter: clamp(1rem, 4vw, 2.5rem);
+      --page-width: 68rem;
+      --display: Fredoka, Nunito, system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--cream);
+      color: var(--brown);
+      font: 600 1rem/1.65 Nunito, system-ui, sans-serif;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      color: var(--coral-deep);
+      font-weight: 800;
+      text-decoration-thickness: 0.09em;
+      text-underline-offset: 0.17em;
+    }
+
+    a:hover { color: var(--cocoa); }
+
+    :focus-visible {
+      outline: 3px solid var(--coral-deep);
+      outline-offset: 3px;
+    }
+
+    h1, h2, h3 { color: var(--cocoa); }
+    p, h1, h2, h3, dl, dd, ul { margin: 0; }
+    [id] { scroll-margin-block: 1rem; }
+
+    .shell {
+      width: min(var(--page-width), 100% - 2 * var(--gutter));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 2;
+      inset-block-start: 0.75rem;
+      inset-inline-start: var(--gutter);
+      padding: 0.75rem 1rem;
+      background: var(--paper);
+      border-radius: 0.75rem;
+      translate: 0 -200%;
+    }
+
+    .skip-link:focus { translate: none; }
+
+    .policy-header {
+      display: grid;
+      grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+      grid-template-areas: "icon title date";
+      align-items: center;
+      gap: 0.5rem 1rem;
+      padding-block: clamp(1.1rem, 3vw, 1.65rem);
+      border-block-end: 1px solid var(--border);
+    }
+
+    .policy-header img {
+      grid-area: icon;
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    .policy-header h1 {
+      grid-area: title;
+      font: 600 clamp(1.75rem, 4vw, 2.6rem)/1.1 var(--display);
+      letter-spacing: -0.02em;
+    }
+
+    .date {
+      grid-area: date;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .policy-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 3vw, 2rem);
+      margin-block-start: clamp(1rem, 3vw, 1.75rem);
+    }
+
+    .contents, .policy-copy {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 1.4rem;
+    }
+
+    .contents { padding: 1rem; }
+
+    .contents h2 {
+      padding: 0.2rem 0.65rem 0.5rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .contents ul { padding: 0; list-style: none; }
+
+    .contents a {
+      display: flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.65rem;
+      color: var(--brown);
+      text-decoration: none;
+    }
+
+    .contents a:hover, .contents a:focus-visible { background: var(--pulp); }
+    .contents .deletion-link { color: var(--coral-deep); }
+
+    .policy-copy { padding: clamp(1.15rem, 4vw, 3rem); }
+
+    .policy-intro { margin-block-end: 1.4rem; }
+
+    .policy-copy section + section {
+      margin-block-start: 1.85rem;
+      padding-block-start: 1.85rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .policy-copy h2 {
+      margin-block-end: 0.75rem;
+      font: 600 clamp(1.55rem, 3vw, 2rem)/1.16 var(--display);
+    }
+
+    .policy-copy h3 {
+      margin-block: 1.25rem 0.35rem;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .policy-copy p + p, .policy-copy p + dl { margin-block-start: 0.85rem; }
+    .policy-copy dl > div + div { margin-block-start: 0.85rem; }
+    .policy-copy dt { color: var(--cocoa); font-weight: 900; }
+
+    .deletion-card {
+      margin-block: 1rem;
+      padding: clamp(0.9rem, 3vw, 1.35rem);
+      background: var(--pulp);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .deletion-card h3 { margin-block-start: 0; }
+
+    .email-action {
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 2.75rem;
+      max-inline-size: 100%;
+      margin-block-start: 0.85rem;
+      padding: 0.4rem 0.85rem;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+    }
+
+    .email-action:hover { border-color: var(--coral-deep); }
+
+    .page-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.25rem 1rem;
+      padding-block: 1.1rem 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .page-footer a { display: inline-grid; align-items: center; min-block-size: 2.75rem; }
+
+    @media (min-width: 22rem) and (max-width: 55.99rem) {
+      .contents ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contents a { block-size: 100%; }
+    }
+
+    @media (max-width: 40rem) {
+      .policy-header {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        grid-template-areas: "icon title" ". date";
+        gap: 0.25rem 0.7rem;
+      }
+    }
+
+    @media (min-width: 56rem) {
+      .policy-layout { grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr); }
+      .contents { position: sticky; inset-block-start: 1.25rem; }
+    }
+
+    @media (min-width: 56rem) and (max-height: 32rem) {
+      .contents { position: static; }
+    }
+
+    @media print {
+      body { color: #000; background: #fff; }
+      .skip-link, .contents, .page-footer { display: none; }
+      .shell { width: 100%; }
+      .policy-copy { padding: 0; border: 0; background: none; }
+      .policy-copy h2, .policy-copy h3 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to privacy policy</a>
+  <main id="main-content" class="shell" tabindex="-1">
+    <header class="policy-header">
+      <img src="assets/heyluma-icon.png" alt="Heyluma" width="40" height="40">
+      <h1>Heyluma Privacy Policy</h1>
+      <p class="date">Last updated <time datetime="2026-12-04">December 4, 2026</time></p>
+    </header>
+
+    <article aria-label="Privacy policy">
+      <div class="policy-layout">
+        <nav class="contents" aria-labelledby="contents-title">
+          <h2 id="contents-title">On this page</h2>
+          <ul role="list">
+            <li><a href="#collection">Data we use</a></li>
+            <li><a href="#sharing">Who receives data</a></li>
+            <li><a href="#retention">Storage and retention</a></li>
+            <li><a class="deletion-link" href="#data-deletion">Your choices and deletion</a></li>
+            <li><a href="#children">Age eligibility</a></li>
+            <li><a href="#contact">Contact and updates</a></li>
+          </ul>
+        </nav>
+
+        <div class="policy-copy">
+          <p class="policy-intro">OcoLee operates Heyluma, a mobile app for anonymous one-to-one chat. This policy explains how we handle your information and how you can make a privacy request.</p>
+          <section aria-labelledby="collection">
+            <h2 id="collection" tabindex="-1">Data we use</h2>
+            <dl>
+              <div>
+                <dt>Device identity and connection</dt>
+                <dd>When you open the app, Heyluma automatically creates or restores a service identity using a stable device identifier and assigns a user ID. The app sends your platform, app version and, when available, device model, operating system version, app language, time zone and UTC offset. We use this information to authenticate the device, restore its identity, operate the service and investigate technical problems. Network requests expose your IP address to the services that receive them.</dd>
+              </div>
+              <div>
+                <dt>Matching and conversations</dt>
+                <dd>When you ask to match or chat, we process your matching language, conversation and message IDs, timestamps, delivery and read status, and live activity such as typing. We process the text, photos, videos, audio and files you send, along with attachment details such as filename, size and duration where applicable. We use these data to find a chat partner, deliver content, show conversation status and synchronize eligible messages.</dd>
+              </div>
+              <div>
+                <dt>Optional approximate location</dt>
+                <dd>If you enable location, the app uses the device&rsquo;s foreground location permissions to obtain a location. It rounds coordinates on the device before sending them to our service, together with an accuracy estimate. We use this to calculate an approximate distance. Your chat partner may see that distance when available. You can match with location turned off.</dd>
+              </div>
+              <div>
+                <dt>Camera, microphone, photos and files</dt>
+                <dd>The app uses the camera when you choose to capture a photo or video, the microphone when you choose to record audio or video with sound, and your photo library or file picker when you choose an attachment. Media you choose to send in chat or attach to feedback is uploaded to provide that feature.</dd>
+              </div>
+              <div>
+                <dt>Feedback and privacy correspondence</dt>
+                <dd>When you submit in-app feedback, we receive your text, any images you attach, and device and app details. If you contact us by email, we receive your email address and what you send us. We use this information to respond, investigate issues and handle your requests.</dd>
+              </div>
+              <div>
+                <dt>Analytics and crash diagnostics</dt>
+                <dd>The app uses Google Analytics for Firebase to measure usage such as app launches and screen views, and Firebase Crashlytics to diagnose crashes. These services can receive app or installation identifiers, device and app details, usage events and crash details such as stack traces. Google Analytics can derive a general area from your network connection.</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section aria-labelledby="sharing">
+            <h2 id="sharing" tabindex="-1">Who receives data</h2>
+            <dl>
+              <div>
+                <dt>Your chat partner</dt>
+                <dd>Your partner receives the messages and attachments you send and may see chat activity, read status and an estimated distance when available. Recipients can save or copy content you share.</dd>
+              </div>
+              <div>
+                <dt>Authorized operators</dt>
+                <dd>Operators with access to the service console can review active conversations and messages and may assist with matching. They may also review the information you send when seeking help.</dd>
+              </div>
+              <div>
+                <dt>Service providers</dt>
+                <dd>Google provides analytics and crash diagnostics. Alibaba Cloud Object Storage Service stores and delivers chat attachments and feedback images. Cloudflare Workers handles requests to find the app&rsquo;s service endpoint. If Feishu alerts are enabled, Feishu receives a user ID, waiting-session ID and elapsed wait time so operators can assist with delayed matches. We require providers processing data on our behalf to protect it consistently with this policy and applicable law.</dd>
+              </div>
+              <div>
+                <dt>Legal and safety disclosures</dt>
+                <dd>We may disclose information where required by law or a valid legal request, or when necessary to investigate abuse, protect the service or protect people&rsquo;s safety.</dd>
+              </div>
+            </dl>
+            <p>Provider privacy information is available from <a href="https://firebase.google.com/support/privacy">Google Firebase</a>, <a href="https://www.alibabacloud.com/help/en/legal">Alibaba Cloud</a>, <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://www.feishu.cn/privacy?lang=zh">Feishu</a>.</p>
+          </section>
+
+          <section aria-labelledby="retention">
+            <h2 id="retention" tabindex="-1">Storage and retention</h2>
+            <p>The device stores app preferences, drafts, chat history and cached media. Our service also stores information such as device registration, conversation and message records, attachments and support submissions. Credentials protect service access, and time-limited signed links control access to stored attachments.</p>
+            <p>The server cache for the latest approximate coordinates is set to expire one hour after its last refresh. An estimated distance recorded with a conversation follows the retention of the conversation. Ending a chat leaves existing records subject to the same retention rules.</p>
+            <p>We retain device records as needed to recognize the device, and retain conversation records and attachments as needed for delivery, synchronization and service operations. We keep support submissions as needed to resolve and document the issue. Google Analytics retention depends on the property settings. Google generally begins removing Crashlytics crash records and associated identifiers after 90 days.</p>
+            <p>Some information may be kept longer when needed to meet legal obligations, resolve disputes or address security and abuse. Our providers may process information in countries or regions other than where you live.</p>
+          </section>
+
+          <section aria-labelledby="data-deletion">
+            <h2 id="data-deletion" tabindex="-1">Your choices and deletion</h2>
+            <p>You can revoke location, camera, microphone and photo permissions in your device settings. In Heyluma, <strong>Chat history → Delete chat</strong> removes an eligible conversation and its messages from that device. For service records, use the request below.</p>
+            <div class="deletion-card">
+              <h3>Request deletion of your Heyluma identity and data</h3>
+              <p>Email us with the subject <strong>Heyluma data deletion request</strong> and say which data you want removed. If you still have the app, you can also submit the request through <strong>Settings → Feedback</strong> so we can identify the relevant device record.</p>
+              <a class="email-action" href="mailto:ocoao.li@gmail.com?subject=Heyluma%20data%20deletion%20request">Email a deletion request</a>
+            </div>
+            <p>We may ask for information needed to verify the request and locate the records. Keep passwords, verification codes and access tokens private. We will explain the outcome and any information we need to retain. Copies saved by another chat participant remain with that participant.</p>
+            <p>Use the privacy contact below to withdraw consent where processing relies on consent, or to request access, correction or a copy of your information where applicable.</p>
+          </section>
+
+          <section aria-labelledby="children">
+            <h2 id="children" tabindex="-1">Age eligibility</h2>
+            <p>Heyluma is intended for adults aged 18 or older. If you believe a minor has provided personal information through Heyluma, contact us so we can investigate and take appropriate action.</p>
+          </section>
+
+          <section aria-labelledby="contact">
+            <h2 id="contact" tabindex="-1">Contact and updates</h2>
+            <p>For privacy questions or requests, contact OcoLee at <a href="mailto:ocoao.li@gmail.com">ocoao.li@gmail.com</a>.</p>
+            <p>We publish revisions on this page and update the date above. We will give additional notice of material changes where required.</p>
+          </section>
+        </div>
+      </div>
+      <footer class="page-footer">
+        <span>Heyluma · OcoLee</span>
+        <a href="#main-content">Back to top</a>
+      </footer>
+    </article>
+  </main>
+</body>
+</html>
